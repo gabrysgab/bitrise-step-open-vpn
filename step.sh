@@ -14,8 +14,8 @@ echo "Log path exported (\$OPENVPN_LOG_PATH=$log_path)"
 echo ""
 
 case "$OSTYPE" in
-  darwin*)
-    echo "Configuring for Mac OS"
+  darwin*|linux*)
+    echo "Configuring for $OSTYPE"
 
     echo "Run openvpn"
       sudo openvpn --config "vpn_profile.ovpn" --auth-user-pass "credentials.txt" > "$log_path" 2>&1 &
